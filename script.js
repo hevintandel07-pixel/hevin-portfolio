@@ -1,8 +1,7 @@
-const menuToggle=document.getElementById('menuToggle');
-const nav=document.getElementById('nav');
-menuToggle.addEventListener('click',()=>nav.classList.toggle('open'));
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-const progress=document.getElementById('scrollProgress');
-window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=`${max>0?(window.scrollY/max)*100:0}%`},{passive:true});
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const loader=document.getElementById('loader');addEventListener('load',()=>setTimeout(()=>loader.classList.add('hide'),900));
+document.body.classList.add('cinematic-ready');
+const progress=document.getElementById('progress');function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max?scrollY/max*100:0)+'%';document.querySelectorAll('.content-section').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.82&&r.bottom>innerHeight*.15)el.classList.add('in-view')})}addEventListener('scroll',onScroll,{passive:true});onScroll();
+const menu=document.getElementById('menu'),nav=document.querySelector('nav');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const pieces=document.querySelectorAll('.piece,.portrait-frame,.name-reveal,.intro-caption,.spark');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('seen')}),{threshold:.15});document.querySelectorAll('.skill-card,.timeline article,.project-image,.about-visual').forEach(el=>io.observe(el));
+// Subtle pointer parallax on the full-screen intro, disabled on touch devices.
+if(matchMedia('(pointer:fine)').matches){const stage=document.querySelector('.intro-stage');stage.addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);document.querySelector('.orbit-one').style.transform=`translate(${x*13}px,${y*13}px) rotate(8deg)`;document.querySelector('.orbit-two').style.transform=`translate(${-x*10}px,${-y*10}px) rotate(-8deg)`})}
